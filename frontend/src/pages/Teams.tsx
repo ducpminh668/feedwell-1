@@ -21,8 +21,6 @@ import {
   Alert,
   CircularProgress,
   Grid,
-  Fab,
-  Tooltip,
 } from '@mui/material';
 import {
   Add,
@@ -33,7 +31,7 @@ import {
   CheckCircle,
 } from '@mui/icons-material';
 import { RootState, AppDispatch } from '../store/store';
-import { fetchTeams, createTeam, joinTeam, addMember, removeMember } from '../store/slices/teamsSlice';
+import { fetchTeams, createTeam, joinTeam, addMember, removeMember, Team, TeamMember } from '../store/slices/teamsSlice';
 import { addNotification } from '../store/slices/uiSlice';
 
 const Teams: React.FC = () => {
@@ -103,10 +101,10 @@ const Teams: React.FC = () => {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  const isAdmin = (team: any) => {
-    return team.members?.some((member: any) => 
+  const isAdmin = (team: Team): boolean => {
+    return team.members?.some((member: TeamMember) => 
       member.userId === user?.id && member.role === 'admin'
-    );
+    ) || false;
   };
 
   return (
@@ -179,7 +177,7 @@ const Teams: React.FC = () => {
                   </Typography>
                   
                   <List dense>
-                    {team.members?.slice(0, 3).map((member: any) => (
+                    {team.members?.slice(0, 3).map((member: TeamMember) => (
                       <ListItem key={member.id}>
                         <Avatar sx={{ width: 32, height: 32, mr: 2 }}>
                           {member.user.firstName[0]}{member.user.lastName[0]}

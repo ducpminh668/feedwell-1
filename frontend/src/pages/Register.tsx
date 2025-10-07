@@ -3,8 +3,6 @@ import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Box,
-  Card,
-  CardContent,
   TextField,
   Button,
   Typography,
@@ -16,7 +14,7 @@ import {
   Grid,
 } from '@mui/material';
 import { RootState, AppDispatch } from '../store/store';
-import { register, clearError } from '../store/slices/authSlice';
+import { register } from '../store/slices/authSlice';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();

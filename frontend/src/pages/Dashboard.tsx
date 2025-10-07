@@ -11,12 +11,10 @@ import {
   ListItemText,
   Chip,
   Avatar,
-  Paper,
   LinearProgress,
 } from '@mui/material';
 import {
   Assignment,
-  Group,
   CheckCircle,
   Schedule,
   TrendingUp,

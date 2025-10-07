@@ -1,6 +1,14 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { todosApi } from '../../services/api';
 
+interface ApiErrorResponse {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+}
+
 export interface Todo {
   id: string;
   title: string;
@@ -51,8 +59,9 @@ export const fetchTodos = createAsyncThunk(
     try {
       const response = await todosApi.getTodos(teamId);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to fetch todos');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to fetch todos');
     }
   }
 );
@@ -63,8 +72,9 @@ export const fetchTeamTodos = createAsyncThunk(
     try {
       const response = await todosApi.getTeamTodos(teamId);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to fetch team todos');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to fetch team todos');
     }
   }
 );
@@ -82,8 +92,9 @@ export const createTodo = createAsyncThunk(
     try {
       const response = await todosApi.createTodo(todoData);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to create todo');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to create todo');
     }
   }
 );
@@ -94,8 +105,9 @@ export const updateTodo = createAsyncThunk(
     try {
       const response = await todosApi.updateTodo(id, updateData);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to update todo');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to update todo');
     }
   }
 );
@@ -106,8 +118,9 @@ export const deleteTodo = createAsyncThunk(
     try {
       await todosApi.deleteTodo(id);
       return id;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to delete todo');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to delete todo');
     }
   }
 );
@@ -118,8 +131,9 @@ export const assignTodo = createAsyncThunk(
     try {
       const response = await todosApi.assignTodo(id, assigneeId);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to assign todo');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to assign todo');
     }
   }
 );

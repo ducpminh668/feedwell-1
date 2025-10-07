@@ -18,7 +18,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { sidebarOpen } = useSelector((state: RootState) => state.ui);
   const { user, token } = useSelector((state: RootState) => state.auth);
-  const { teams } = useSelector((state: RootState) => state.teams);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
   useEffect(() => {
@@ -26,7 +25,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       dispatch(fetchTeams());
       
       // Initialize WebSocket connection
-      const socket = webSocketService.connect(token);
+      webSocketService.connect(token);
       
       // Set up WebSocket event listeners
       webSocketService.onTodoCreated((data) => {
@@ -58,15 +57,18 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       });
 
       webSocketService.onMemberAdded((data) => {
+        const userName = data.member.user 
+          ? `${data.member.user.firstName} ${data.member.user.lastName}`
+          : 'Unknown user';
         dispatch(addNotification({
-          message: `New member added: ${data.member.user.firstName} ${data.member.user.lastName}`,
+          message: `New member added: ${userName}`,
           type: 'success',
         }));
       });
 
       webSocketService.onMemberRemoved((data) => {
         dispatch(addNotification({
-          message: `Member removed: ${data.member.user.firstName} ${data.member.user.lastName}`,
+          message: `Member removed from team`,
           type: 'warning',
         }));
       });

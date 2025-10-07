@@ -1,6 +1,14 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { teamsApi } from '../../services/api';
 
+interface ApiErrorResponse {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+}
+
 export interface TeamMember {
   id: string;
   userId: string;
@@ -48,8 +56,9 @@ export const fetchTeams = createAsyncThunk(
     try {
       const response = await teamsApi.getTeams();
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to fetch teams');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to fetch teams');
     }
   }
 );
@@ -60,8 +69,9 @@ export const createTeam = createAsyncThunk(
     try {
       const response = await teamsApi.createTeam(teamData);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to create team');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to create team');
     }
   }
 );
@@ -72,8 +82,9 @@ export const joinTeam = createAsyncThunk(
     try {
       const response = await teamsApi.joinTeam(code);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to join team');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to join team');
     }
   }
 );
@@ -84,8 +95,9 @@ export const addMember = createAsyncThunk(
     try {
       const response = await teamsApi.addMember(teamId, email);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to add member');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to add member');
     }
   }
 );
@@ -96,8 +108,9 @@ export const removeMember = createAsyncThunk(
     try {
       await teamsApi.removeMember(teamId, memberId);
       return { teamId, memberId };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to remove member');
+    } catch (error) {
+      const apiError = error as ApiErrorResponse;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to remove member');
     }
   }
 );

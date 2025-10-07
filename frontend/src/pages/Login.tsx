@@ -3,8 +3,6 @@ import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Box,
-  Card,
-  CardContent,
   TextField,
   Button,
   Typography,
@@ -15,12 +13,12 @@ import {
   Paper,
 } from '@mui/material';
 import { RootState, AppDispatch } from '../store/store';
-import { login, clearError } from '../store/slices/authSlice';
+import { login } from '../store/slices/authSlice';
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, isAuthenticated, user } = useSelector((state: RootState) => state.auth);
+  const { loading, error, isAuthenticated } = useSelector((state: RootState) => state.auth);
   
   const [formData, setFormData] = useState({
     email: '',

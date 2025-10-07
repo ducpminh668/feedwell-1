@@ -34,7 +34,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { RootState, AppDispatch } from '../store/store';
-import { fetchTodos, fetchTeamTodos, createTodo, updateTodo, deleteTodo } from '../store/slices/todosSlice';
+import { fetchTodos, fetchTeamTodos, createTodo, updateTodo, deleteTodo, Todo } from '../store/slices/todosSlice';
 import { fetchTeams } from '../store/slices/teamsSlice';
 
 const Todos: React.FC = () => {
@@ -46,7 +46,7 @@ const Todos: React.FC = () => {
   // State for dialogs and forms
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const [selectedTodo, setSelectedTodo] = useState<any>(null);
+  const [selectedTodo, setSelectedTodo] = useState<Todo | null>(null);
   const [selectedTeam, setSelectedTeam] = useState<string>('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [filterAssignee, setFilterAssignee] = useState<string>('all');
@@ -113,24 +113,8 @@ const Todos: React.FC = () => {
     return Array.from(assignees.values());
   };
 
-  // Check if a todo can be marked as done
-  const canMarkAsDone = (todo: any) => {
-    // Can't mark as done if cancelled
-    if (todo.status === 'cancelled') {
-      return false;
-    }
-    
-    // Can only mark as done if current user is assigned to the todo
-    if (!user || !todo.assigneeId) {
-      return false;
-    }
-    
-    // Check if current user is the assignee
-    return user.id === todo.assigneeId;
-  };
-
   // Check if a todo can be reverted from done to todo
-  const canRevertFromDone = (todo: any) => {
+  const canRevertFromDone = (todo: Todo): boolean => {
     // Can only revert if currently done and user is the assignee
     if (todo.status !== 'done') {
       return false;
@@ -144,7 +128,7 @@ const Todos: React.FC = () => {
   };
 
   // Combined function to check if user can interact with the todo
-  const canInteractWithTodo = (todo: any) => {
+  const canInteractWithTodo = (todo: Todo): boolean => {
     // Always disable cancelled todos
     if (todo.status === 'cancelled') {
       return false;
@@ -226,7 +210,7 @@ const Todos: React.FC = () => {
     dispatch(updateTodo({ id: todoId, status: newStatus }));
   };
 
-  const openEditDialog = (todo: any) => {
+  const openEditDialog = (todo: Todo) => {
     setSelectedTodo(todo);
     setEditForm({
       title: todo.title,

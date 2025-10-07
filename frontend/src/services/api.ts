@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { CreateTodoDto, UpdateTodoDto } from '../types';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
@@ -79,16 +80,9 @@ export const todosApi = {
   
   getTodo: (id: string) => api.get(`/todos/${id}`).then(res => res.data),
   
-  createTodo: (todoData: {
-    title: string;
-    description?: string;
-    priority?: 'low' | 'medium' | 'high' | 'urgent';
-    dueDate?: string;
-    assigneeId?: string;
-    teamId: string;
-  }) => api.post('/todos', todoData).then(res => res.data),
+  createTodo: (todoData: CreateTodoDto) => api.post('/todos', todoData).then(res => res.data),
   
-  updateTodo: (id: string, updateData: any) =>
+  updateTodo: (id: string, updateData: UpdateTodoDto) =>
     api.patch(`/todos/${id}`, updateData).then(res => res.data),
   
   deleteTodo: (id: string) => api.delete(`/todos/${id}`).then(res => res.data),

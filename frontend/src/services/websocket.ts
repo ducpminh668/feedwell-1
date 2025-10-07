@@ -1,4 +1,12 @@
 import { io, Socket } from 'socket.io-client';
+import {
+  TodoCreatedEvent,
+  TodoUpdatedEvent,
+  TodoDeletedEvent,
+  TodoAssignedEvent,
+  MemberAddedEvent,
+  MemberRemovedEvent,
+} from '../types';
 
 class WebSocketService {
   private socket: Socket | null = null;
@@ -46,37 +54,37 @@ class WebSocketService {
     }
   }
 
-  onTodoCreated(callback: (data: any) => void) {
+  onTodoCreated(callback: (data: TodoCreatedEvent) => void) {
     if (this.socket) {
       this.socket.on('todo_created', callback);
     }
   }
 
-  onTodoUpdated(callback: (data: any) => void) {
+  onTodoUpdated(callback: (data: TodoUpdatedEvent) => void) {
     if (this.socket) {
       this.socket.on('todo_updated', callback);
     }
   }
 
-  onTodoDeleted(callback: (data: any) => void) {
+  onTodoDeleted(callback: (data: TodoDeletedEvent) => void) {
     if (this.socket) {
       this.socket.on('todo_deleted', callback);
     }
   }
 
-  onTodoAssigned(callback: (data: any) => void) {
+  onTodoAssigned(callback: (data: TodoAssignedEvent) => void) {
     if (this.socket) {
       this.socket.on('todo_assigned', callback);
     }
   }
 
-  onMemberAdded(callback: (data: any) => void) {
+  onMemberAdded(callback: (data: MemberAddedEvent) => void) {
     if (this.socket) {
       this.socket.on('member_added', callback);
     }
   }
 
-  onMemberRemoved(callback: (data: any) => void) {
+  onMemberRemoved(callback: (data: MemberRemovedEvent) => void) {
     if (this.socket) {
       this.socket.on('member_removed', callback);
     }

@@ -11,7 +11,6 @@ import {
   Grid,
   Divider,
   Alert,
-  CircularProgress,
   Paper,
   List,
   ListItem,
@@ -20,13 +19,10 @@ import {
   Chip,
 } from '@mui/material';
 import {
-  Person,
-  Email,
   Group,
   Assignment,
   CheckCircle,
   Schedule,
-  TrendingUp,
 } from '@mui/icons-material';
 import { RootState, AppDispatch } from '../store/store';
 import { fetchTeams } from '../store/slices/teamsSlice';
@@ -34,7 +30,7 @@ import { fetchTodos } from '../store/slices/todosSlice';
 
 const Profile: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { user, loading, error } = useSelector((state: RootState) => state.auth);
+  const { user, error } = useSelector((state: RootState) => state.auth);
   const { teams } = useSelector((state: RootState) => state.teams);
   const { todos } = useSelector((state: RootState) => state.todos);
 
