@@ -1,0 +1,2 @@
+-- Initialize database
+-- Database will be created automatically by the environment variables
